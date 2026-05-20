@@ -3,14 +3,14 @@ services:
   pihole:
     container_name: pihole
     image: pihole/pihole:latest
-    ports:
+    # ports:
       # DNS Ports
-      - "53:53/tcp"
-      - "53:53/udp"
+      # - "53:53/tcp"
+      # - "53:53/udp"
       # Default HTTP Port
-      - "80:80/tcp"
+      # - "80:80/tcp"
       # Default HTTPs Port. FTL will generate a self-signed certificate
-      - "443:443/tcp"
+      # - "443:443/tcp"
       # Uncomment the below if using Pi-hole as your DHCP Server
       #- "67:67/udp"
       # Uncomment the line below if you are using Pi-hole as your NTP server
@@ -20,7 +20,7 @@ services:
       # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones, e.g:
       TZ: 'America/New_York'
       # Set a password to access the web interface. Not setting one will result in a random password being assigned
-      FTLCONF_webserver_api_password: "${pi-hole-password}"
+      #FTLCONF_weserver_api_password: ''
       # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
       FTLCONF_dns_listeningMode: 'ALL'
     # Volumes store your data between container upgrades
@@ -38,3 +38,9 @@ services:
       # Optional, if Pi-hole should get some more processing time
       - SYS_NICE
     restart: unless-stopped
+    networks:
+      - caddy_caddy_net
+
+networks:
+  caddy_caddy_net:
+    external: true

@@ -1,17 +1,25 @@
 services:
   caddy:
-    image: caddy:latest
+    image: caddy:2.11.3
     restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ./conf:/etc/caddy
-      - ./site:/srv
-      - ../../data/caddy/data:/data
-      - ../../data/caddy/config:/config
+      - $PWD/conf:/etc/caddy
+      - $PWD/site:/srv
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - caddy_net
 
 volumes:
   caddy_data:
   caddy_config:
+
+networks:
+  caddy_net:       # Create the network
+    driver: bridge    

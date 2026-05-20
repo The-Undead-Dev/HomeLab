@@ -1,0 +1,16 @@
+http://localhost {
+	respond "Hello, world!"
+}
+
+:80 {
+	reverse_proxy pihole:80
+}
+
+pihole.homelab {
+    reverse_proxy pihole:80
+}
+
+localhost:2016 {
+	respond "Goodbye, world!"
+}
+
